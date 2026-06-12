@@ -6,12 +6,13 @@ services:
       - .env
     environment:
       - DJANGO_SETTINGS_MODULE=config.settings.production
-      - DATABASE_URL=postgres://postgres:postgres@postgres:5432/brightbean
+      - DATABASE_URL=postgres://postgres:***@postgres:5432/brightbean
     depends_on:
       postgres:
         condition: service_healthy
 
   app:
+    build: .
     command: gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 4 --threads 2
     volumes:
       - media_data:/app/media
@@ -23,6 +24,7 @@ services:
     restart: unless-stopped
 
   worker:
+    build: .
     volumes:
       - media_data:/app/media
     environment:
